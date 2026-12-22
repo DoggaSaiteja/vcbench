@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <opensearch:totalResults>137</opensearch:totalResults>
+  <entry><id>http://arxiv.org/abs/2612.00001v1</id><published>2026-12-10T10:00:00Z</published>
+    <title>Colloidal quantum dot
+      photodiodes for SWIR imaging</title><summary>We report a   CMOS-compatible readout.</summary>
+    <author><name>A. Rao</name></author><author><name>B. Iyer</name></author>
+    <arxiv:primary_category term="physics.optics"/></entry>
+  <entry><id>http://arxiv.org/abs/2611.00002v1</id><published>2026-11-20T10:00:00Z</published>
+    <title>Low-noise readout for quantum dot sensors</title><summary>Readout design.</summary>
+    <author><name>A. Rao</name></author><author><name>C. Menon</name></author>
+    <arxiv:primary_category term="eess.SP"/></entry>
+  <entry><id>http://arxiv.org/abs/2610.00003v1</id><published>2026-10-02T10:00:00Z</published>
+    <title>Thermal drift in SWIR arrays</title><summary>Drift study.</summary>
+    <author><name>D. Pillai</name></author>
+    <arxiv:primary_category term="physics.ins-det"/></entry>
+</feed>

@@ -1,0 +1,18 @@
+# One-click setup for render.com. The disk needs a paid plan, and holds the database.
+services:
+  - type: web
+    name: vcbench
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /healthz
+    disk:
+      name: vcbench-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: VCBENCH_DATA
+        value: /data
+      - key: ANTHROPIC_API_KEY  # optional: lets Claude research and write the reports. Leave empty to go without.
+        sync: false
+      # Using your own domain? Add VCBENCH_URL with its full https:// address.

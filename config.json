@@ -1,0 +1,33 @@
+{
+  "google_news_queries": [
+    "India startup raises funding",
+    "India startup raises seed round",
+    "India startup raises pre-seed",
+    "India startup raises Series A",
+    "India startup raises Series B",
+    "India startup raises Series C",
+    "India fintech startup raises",
+    "India healthtech startup raises",
+    "India D2C brand raises funding",
+    "India SaaS startup raises funding",
+    "India AI startup raises funding",
+    "India agritech startup raises",
+    "India edtech startup raises",
+    "India logistics startup raises",
+    "India EV startup raises",
+    "India deeptech startup raises seed",
+    "India semiconductor startup raises funding",
+    "India space tech startup raises funding",
+    "India defence tech startup raises funding",
+    "India robotics startup raises funding",
+    "India quantum startup raises funding",
+    "India battery energy startup raises seed",
+    "India advanced materials startup raises seed"
+  ],
+  "direct_feeds": [
+    "https://inc42.com/feed/",
+    "https://yourstory.com/feed",
+    "https://entrackr.com/feed"
+  ],
+  "max_age_days": 30
+}

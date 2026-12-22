@@ -1,0 +1,16 @@
+@font-face{font-family:"Libre Franklin";src:url(fonts/text.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Libre Franklin";src:url(fonts/text-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20C0}
+@page{size:A4;margin:18mm 20mm 20mm}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:10.5pt/1.55 "Libre Franklin",Arial,sans-serif}
+nav{display:flex;gap:18px;padding:16px 24px;border-bottom:1px solid #e3e3e3}
+nav button,nav a{font:14px "Libre Franklin",Arial,sans-serif;padding:0;border:0;background:none;color:#0b3bd1;text-decoration:none;cursor:pointer}nav :hover{text-decoration:underline}
+article{max-width:174mm;margin:0 auto;padding:16mm 4mm}
+h1.title{font-size:21pt;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:0}
+.sub{margin:5px 0 26px;color:#666}
+h1{font-size:13pt;font-weight:600;margin:24px 0 5px;break-after:avoid}h2{font-size:11.5pt;font-weight:600;margin:16px 0 4px;break-after:avoid}h3{font-size:10.5pt;font-weight:600;margin:12px 0 4px}
+strong{font-weight:600}p,ul,ol{margin:0 0 9px}ul,ol{padding-left:20px}li{margin-bottom:3px}::marker{font-variant-numeric:normal}
+a{color:#0b3bd1;text-decoration:none;overflow-wrap:anywhere}blockquote{margin:0 0 9px 14px;color:#666}
+table{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:9.5pt}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:5px 10px 5px 0}th{font-weight:400;color:#666;border-bottom-color:#111}tr{break-inside:avoid}
+footer{margin-top:30px;font-size:8.5pt;color:#666}
+@media print{nav{display:none}article{padding:0;margin:0;max-width:none}}

@@ -1,0 +1,19 @@
+{
+  "name": "Example: SWIR image sensors for Indian defence and robotics",
+  "_note": "ILLUSTRATIVE NUMBERS ONLY. These are placeholders to show the format, not research. Replace with sourced figures.",
+  "currency": "USD",
+  "target_arr": 5000000,
+  "segments": [
+    {"name": "Defence primes and integrators",
+     "count": {"low": 15, "base": 25, "high": 40},
+     "acv": {"low": 200000, "base": 400000, "high": 800000},
+     "reachable": {"low": 0.2, "base": 0.4, "high": 0.6},
+     "share_5y": {"low": 0.05, "base": 0.15, "high": 0.30}},
+    {"name": "Drone and robotics makers",
+     "count": {"low": 80, "base": 150, "high": 300},
+     "acv": {"low": 20000, "base": 50000, "high": 120000},
+     "reachable": {"low": 0.3, "base": 0.5, "high": 0.7},
+     "share_5y": {"low": 0.03, "base": 0.10, "high": 0.20}}
+  ],
+  "sources": ["(add the source for each number here, for example a report, a ministry list, or a count you made yourself)"]
+}
