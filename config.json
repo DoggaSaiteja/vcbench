@@ -22,12 +22,12 @@
     "India robotics startup raises funding",
     "India quantum startup raises funding",
     "India battery energy startup raises seed",
-    "India advanced materials startup raises seed"
+    "India advanced materials startup raises seed",
+    "site:entrackr.com raises"
   ],
   "direct_feeds": [
     "https://inc42.com/feed/",
-    "https://yourstory.com/feed",
-    "https://entrackr.com/feed"
+    "https://yourstory.com/feed"
   ],
   "max_age_days": 30
 }

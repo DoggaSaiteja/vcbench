@@ -1,2 +1,2 @@
-"""vcbench: a research and deal workbench for early-stage deep tech investing."""
-__version__ = "6.0"
+"""vcbench: a startup research and deal portal."""
+__version__ = "6.1"

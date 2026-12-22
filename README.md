@@ -78,7 +78,7 @@ While the portal is open it reads the news every six hours (you can change this)
 
 | What | Source | How sure |
 |---|---|---|
-| New rounds | News search (Google News on a laptop, GDELT in the team portal), Inc42, YourStory and Entrackr feeds | Read from headlines. Open the article. |
+| New rounds | News search (Google News on a laptop, GDELT in the team portal), Inc42 and YourStory feeds, Entrackr through the news search | Read from headlines. Open the article. |
 | Company | Its own website, following `robots.txt`, and news | Company claims are marked as claims |
 | Founders | Team page, news, arXiv, and OpenAlex with a free key | Matched by name, so the analyst confirms each one. Unconfirmed text is marked as a draft. |
 | Investors | Rounds that name them in headlines, and Wikipedia | Incomplete. Small investors are often left out. |
@@ -123,7 +123,7 @@ Choices and their cost:
 
 ## Tests
 
-`python -m unittest discover -s tests` runs 83 tests without the internet: sourcing on the real headlines, founders and investors, the playbook, evidence, market arithmetic, database, backup, documents, the server, and the team portal (logins, roles, private links, hidden votes).
+`python -m unittest discover -s tests` runs 87 tests without the internet: sourcing on the real headlines, founders and investors, the playbook, evidence, market arithmetic, database, backup, documents, the server, and the team portal (logins, roles, private links, hidden votes).
 
 ## Limits
 

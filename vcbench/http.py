@@ -6,6 +6,7 @@ import os
 import socket
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -19,6 +20,9 @@ UA = "vcbench/2.0 (personal research tool)"
 MAX_BYTES = 5_000_000
 PUBLIC_ONLY = False  # the shared portal sets this, so nobody can make the server read its own private network
 FETCHER = None  # tests set this to a function (url, headers) -> str
+
+
+CLOSING = threading.Event()
 
 
 class FetchError(Exception):
@@ -81,6 +85,19 @@ def _real_fetch(url, headers, timeout):
         raise
     except Exception as e:
         raise FetchError(_explain(e, host)) from e
+
+
+def pause(seconds):
+    """Wait, unless the portal is closing."""
+    if CLOSING.wait(max(0, seconds)):
+        raise FetchError("the portal is closing")
+
+
+def cached(url, hours):
+    """The saved copy of a page if it is newer than this many hours, otherwise None."""
+    path = CACHE_DIR / hashlib.sha1(url.encode()).hexdigest()
+    if FETCHER is None and path.exists() and time.time() - path.stat().st_mtime < hours * 3600:
+        return path.read_text(encoding="utf-8")
 
 
 def get(url, headers=None, ttl_hours=6, timeout=20, use_cache=True):

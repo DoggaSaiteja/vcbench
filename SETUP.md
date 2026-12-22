@@ -86,9 +86,9 @@ Without a Claude key, nothing goes to any AI service. With one, the research on 
 | Pages | HTML, CSS and plain JavaScript | No build step, quick to change |
 | Word files | Written directly in the .docx format | No extra package |
 | Hosting | Docker, `render.yaml` | Runs the same everywhere |
-| News | Google News (laptop) or GDELT (team), Inc42, YourStory, Entrackr | GDELT allows business use |
+| News | Google News (laptop) or GDELT (team), Inc42, YourStory, Entrackr (through the search) | GDELT allows business use |
 | Research | arXiv, GitHub, Wikipedia, OpenAlex (free key) | Public and free |
-| Tests | Python `unittest`, 83 tests | Run without the internet |
+| Tests | Python `unittest`, 87 tests | Run without the internet |
 
 It uses rules to read headlines. Claude is used only for reports, and only with your key. It was built with help from Claude.
 

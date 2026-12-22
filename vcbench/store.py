@@ -136,6 +136,8 @@ class Store:
         saved = self.kv("settings", {})
         if saved.get("queries") == OLD_QUERIES:  # before version 5 the portal searched deep tech only
             saved.pop("queries")
+        if "feeds" in saved:  # Entrackr has no feed at this address
+            saved["feeds"] = [f for f in saved["feeds"] if f.rstrip("/") != "https://entrackr.com/feed"]
         return {**base, "news_source": self.news_source, **{k: v for k, v in saved.items() if k in DEFAULTS or k == "news_source"}}
 
     def ai_key(self):

@@ -570,6 +570,7 @@ def serve(store, port=8765, demo=False, open_browser=True):
         srv.serve_forever()
     except KeyboardInterrupt:
         pass
+    http.CLOSING.set()
     srv.server_close()
     print("Stopped.")
 

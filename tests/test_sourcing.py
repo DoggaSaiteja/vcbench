@@ -1,12 +1,16 @@
 """Sourcing rules, checked against the 47 headlines of the first live run (22 Dec 2026).
 That run listed Astrobase nine times, read weekly roundups as companies and missed three lead investors."""
 import json
+import os
 import sys
+import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from vcbench import news
+from vcbench import http, news
 
 FX = Path(__file__).parent / "fixtures"
 
@@ -101,6 +105,56 @@ class Rules(unittest.TestCase):
         self.assertIn("Defence & Aerospace", by["Nova Spectral AI"]["sectors"])
         self.assertEqual(by["Mandrake Bio"]["leads"], ["Activate", "Antler"])
         self.assertEqual((by["Nova Spectral AI"]["stage"], by["Nova Spectral AI"]["leads"]), ("Seed", ["Shastra VC"]))
+
+
+class GoogleLimits(unittest.TestCase):
+    """Google News answered HTTP 429 to the first live run, which sent eight searches at once."""
+    FEED = "<rss><channel><item><title>Nova raises $2 Mn</title><link>https://a.example</link></item></channel></rss>"
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.calls, self.answers = [], []
+        for target, name, value in ((http, "CACHE_DIR", Path(self.dir.name)), (http, "_real_fetch", self.answer),
+                                    (news, "SOURCE", "google"), (news, "GOOGLE_GAP", 0), (news, "GOOGLE_WAIT", 0)):
+            p = mock.patch.object(target, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.addCleanup(self.dir.cleanup)
+        self.addCleanup(news._google_rest.__setitem__, 0, 0.0)
+
+    def answer(self, url, headers, timeout):
+        self.calls.append(url)
+        if self.answers and self.answers.pop(0) == 429:
+            raise http.FetchError("news.google.com is limiting requests, try later (HTTP 429)")
+        return self.FEED
+
+    def test_waits_and_tries_once_more(self):
+        self.answers = [429]
+        self.assertEqual(len(news.search("a")), 1)
+        self.assertEqual(len(self.calls), 2)
+
+    def test_second_refusal_stops_every_other_search(self):
+        self.answers = [429, 429]
+        out = news.fetch_all([f"q{i}" for i in range(24)], [])
+        self.assertEqual(len(self.calls), 2)
+        self.assertTrue(all("429" in r["error"] for r in out))
+
+    def test_a_saved_copy_is_used_while_refused(self):
+        news.search("a")
+        old = time.time() - 24 * 3600
+        for f in Path(self.dir.name).iterdir():
+            os.utime(f, (old, old))
+        self.answers = [429, 429]
+        self.assertEqual(len(news.search("a")), 1)
+
+    def test_entrackr_is_read_through_the_search(self):
+        config = json.loads((Path(__file__).parent.parent / "config.json").read_text(encoding="utf-8"))
+        self.assertFalse([f for f in config["direct_feeds"] if "entrackr" in f])
+        self.assertIn("site:entrackr.com raises", config["google_news_queries"])
+        with mock.patch.object(news, "SOURCE", "gdelt"), \
+                mock.patch.object(http, "FETCHER", lambda u, h: self.calls.append(u) or "{}"):
+            news.search("site:entrackr.com raises")
+        self.assertIn("domain%3Aentrackr.com", self.calls[-1])
 
 
 if __name__ == "__main__":

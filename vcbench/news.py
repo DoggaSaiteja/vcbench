@@ -379,6 +379,8 @@ def google_news_url(query, days=None):
 
 SOURCE = "google"  # or "gdelt". Google News is for personal use only; GDELT allows commercial use.
 _gdelt_turn, _gdelt_last = threading.Lock(), [0.0]
+GOOGLE_GAP, GOOGLE_WAIT, GOOGLE_REST = 1.5, 20, 600  # seconds between searches, before the one retry, and off after a second refusal
+_google_turn, _google_last, _google_rest = threading.Lock(), [0.0], [0.0]
 
 
 def _gdelt_title(t):
@@ -391,13 +393,14 @@ def _gdelt_title(t):
 
 def gdelt(query, days=None, india=False):
     q = re.sub(r'"([^"\s]+)"', r"\1", query)  # it refuses quotes around a single word
+    q = re.sub(r"\bsite:", "domain:", q)
     q += " sourcecountry:india" if india else ""
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
         {"query": q + " sourcelang:english", "mode": "artlist", "format": "json", "maxrecords": 150, "sort": "datedesc", "timespan": f"{min(days or 90, 90)}d"})
     with _gdelt_turn:  # it allows one request every five seconds
         for attempt in range(3):
             if http.FETCHER is None:
-                time.sleep(max(0, 5.5 * (attempt + 1) - (time.time() - _gdelt_last[0])))
+                http.pause(5.5 * (attempt + 1) - (time.time() - _gdelt_last[0]))
             try:
                 raw = http.get(url, ttl_hours=1)
                 break
@@ -419,11 +422,38 @@ def gdelt(query, days=None, india=False):
     return out
 
 
+def google(url, ttl):
+    """Google News, one search at a time. When it says there are too many, wait and try once more, then leave it
+    alone for ten minutes. Meanwhile the last saved copy of a search, up to three days old, is better than nothing."""
+    saved = http.cached(url, ttl)
+    if saved is not None:
+        return saved
+    with _google_turn:
+        for attempt in range(2):
+            if time.time() < _google_rest[0]:
+                break
+            if http.FETCHER is None:
+                http.pause((GOOGLE_WAIT if attempt else GOOGLE_GAP) - (time.time() - _google_last[0]))
+            try:
+                return http.get(url, ttl_hours=ttl)
+            except http.FetchError as e:
+                if "429" not in str(e):
+                    raise
+                if attempt:
+                    _google_rest[0] = time.time() + GOOGLE_REST
+            finally:
+                _google_last[0] = time.time()
+    old = http.cached(url, 72)
+    if old is not None:
+        return old
+    raise http.FetchError("Google News is limiting requests (HTTP 429). Try again in ten minutes")
+
+
 def search(query, days=None, india=False, ttl=6):
     """One news search, through whichever source the portal is set to use."""
     if SOURCE == "gdelt":
         return gdelt(query, days, india)
-    return parse_feed(http.get(google_news_url(query, days), ttl_hours=ttl), "Google News")
+    return parse_feed(google(google_news_url(query, days), ttl), "Google News")
 
 
 def fetch_all(queries, feeds, progress=None, days=30):
